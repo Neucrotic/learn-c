@@ -1,0 +1,22 @@
+# Build objects
+*.o
+*.obj
+*.a
+*.so
+*.dylib
+*.exe
+build/
+out/
+
+# Xcode
+xcuserdata/
+*.xcuserstate
+DerivedData/
+
+# macOS clutter
+.DS_Store
+*.dSYM/
+
+# Plists you generate (keep the ones you hand-wrote if any)
+*.plist
+Info.plist

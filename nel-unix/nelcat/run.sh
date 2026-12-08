@@ -1,3 +1,3 @@
 #!/bin/bash
 make
-./nelcat
+./nelcat myFile.txt
