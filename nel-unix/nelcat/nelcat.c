@@ -10,8 +10,9 @@
 // Clankers make it hard, google makes it hard... It's done...
 int main(int argc, char* argv[])
 {
+    // currently can only do 1 file. Needs to handle up to N files
     if (argc == 2) {
-        FILE* file = fopen(argv[1], "r");
+        FILE* file = fopen(argv[1], "r"); //need error handling
 
         if (file != NULL)
         {
