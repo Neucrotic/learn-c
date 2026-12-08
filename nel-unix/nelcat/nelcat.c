@@ -27,6 +27,9 @@ int main(int argc, char* argv[])
 
                 fclose(file);
             }
+            else {
+                printf("Error opening the file");
+            }
         }
     }
     else {
