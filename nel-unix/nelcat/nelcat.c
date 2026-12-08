@@ -11,19 +11,22 @@
 int main(int argc, char* argv[])
 {
     // currently can only do 1 file. Needs to handle up to N files
-    if (argc == 2) {
-        FILE* file = fopen(argv[1], "r"); //need error handling
-
-        if (file != NULL)
+    if (argc > 1) {
+        for (int i = 1; i < argc; i++)
         {
-            char line[256];
+            FILE* file = fopen(argv[i], "r"); //need error handling
 
-            while(fgets(line, sizeof line, file) != NULL)
+            if (file != NULL)
             {
-                printf("%s", line);
-            }
+                char line[256];
 
-            fclose(file);
+                while(fgets(line, sizeof line, file) != NULL)
+                {
+                    printf("%s", line);
+                }
+
+                fclose(file);
+            }
         }
     }
     else {
