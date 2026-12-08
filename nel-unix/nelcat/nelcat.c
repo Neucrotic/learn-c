@@ -2,19 +2,18 @@
 #include <stdio.h>
 #include <string.h>
 
-// This was  headache due to just trying to understand the fgets function.
-// God damn the clanker didn't give me a direct answer either!
-// The int argc and char* argv stuff finally came in handy here. I can use it to pass the file frm the console.
-// All we are doing is opening the file, reading each line and closing the file.
-// All the headaches I am associarting with this program was just difficulty in finding out about fgets.
-// Clankers make it hard, google makes it hard... It's done...
+// LESSONS:
+// focus on function definitions and return types when the program flow feels confusing.
+// There are FILE* for input (stdin), output(stdout) and error messages(stderr).
+// I can't write to stdin like stdout or stderr.
 int main(int argc, char* argv[])
 {
-    // currently can only do 1 file. Needs to handle up to N files
+    int result = 0;
+
     if (argc > 1) {
         for (int i = 1; i < argc; i++)
         {
-            FILE* file = fopen(argv[i], "r"); //need error handling
+            FILE* file = fopen(argv[i], "r");
 
             if (file != NULL)
             {
@@ -28,13 +27,20 @@ int main(int argc, char* argv[])
                 fclose(file);
             }
             else {
-                printf("Error opening the file");
+                // It turns out the terminal output is done via file pointers which get handles differently... OS points them to the terminal.
+                // So I've for FILE* for inpput and output as I've always known them, but there is this erorr output too.
+                // I think agents rely on this error output a lot now that I think about it.
+                // So I should use explicit error messaging.
+                // fprintf lets me choose where I send it (stdout or stderr)
+                fprintf(stderr, "Error opening the file %s", argv[i]);
+                result = 1; //standard to return anything that isn't 0 on error
             }
         }
     }
     else {
-        printf("You must provide 1 file to the program to read.");
+        fprintf(stderr, "You must provide 1 file to the program to read.\n");
+        result = 1;
     }
 
-    return 0;
+    return result;
 }
