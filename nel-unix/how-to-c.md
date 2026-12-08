@@ -23,7 +23,15 @@ For the most part gcc and clang use interchangable flags. The command shape is:
 
 [program] [flags] [files] [flags]
 
-The flags positions are optional, though usually `-o name` goes at the end, where name is the program name.
+The flags positions are optional the point is that there are a pool of flags. Usually `-o name` goes at the end, where name is the program name. So the options can help break up the thinking.
+
+**Understanding common flags:**
+- `-o name` -> Where name = the name of the program, this just tells the compiler to output a binary with the name I choose. Without it the output is `a.out`
+- `-g` -> Embed debugging information into the binary. This is what debuggers like Zed's CodeLLDB rely on. If I want to use breakpoints I need a -g flag.
+- `-Wall` and `-Wextra` are **warning flags**. Wextra is a stricter layer and sometimes is left out if it flags noise I don't care about/find annoying. 
+- `-c` has got something to do with build steps. It breaks things up, which makes the Makefile powerful but I don't see the point in including it manually. If I need `-c` then I probably need a makefile too.
+- `-l` and `-L` are for library linking. Lowercase does it by library name and uppercase widens the linking search with the mentioned path. -l tell the compiler to do the linking and -L widens the search. I can't add anything else without writing a program which requires linking as it will become too theory heavy. **Brace for a weird naming convention when it is relevant, they link mylib with just my... WHY!? I'll wait until It's practical and relevant.
+
 
 #### Make Files and CMake Files
 Massive breakthrough! With proper setup I can literally just call 'make' from the project with the Makefile in the same way I can call 'cargo run' for my Rust projects. This is fantastic! My job then, is to correctly setup Makefiles.
@@ -46,6 +54,10 @@ CMake is for multi-machine work, library linking and a scalable build ecosystem 
 CMake is for a procedure that allows my C programs to compile across multiple machines, assuming the dependencies are installed. It does not install anything for me.
 CMake is a description of what to build, make is what builds it.
 
+## Unix Build Scripts
+There are two ways to do this.
+1. bash run.sh tells bash to read the file and execute the commands per line.
+2. ./run.sh tells unix to run the command, but requires a OS instruction at the top of a file called a shebang: `#!/bin/bash`, this tells unix to run bash on the file. The file itself needs to be flagged as an executable, the file flag only gets set once, then the OS checks it every time. To set the file's flag I need to run: `chmod +x run.sh` once.
 
 ## Debugging C in Zed
 
