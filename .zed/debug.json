@@ -1,11 +1,12 @@
 [
      {
-       "label": "nelcat",
+       "label": "debug nelcat",
        "build": {
          "command": "make",
-         "cwd": "nelcat"
+         "args": ["-C", "$ZED_WORKTREE_ROOT/nel-unix/nelcat"]
        },
-       "program": "nel-unix/nelcat/nelcat",
+       "program": "$ZED_WORKTREE_ROOT/nel-unix/nelcat/nelcat",
+       "args": ["$ZED_WORKTREE_ROOT/nel-unix/nelcat/myfolder/pathfile.txt"],
        "request": "launch",
        "adapter": "CodeLLDB"
      }
