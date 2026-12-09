@@ -1,0 +1,12 @@
+[
+     {
+       "label": "nelcat",
+       "build": {
+         "command": "make",
+         "cwd": "nelcat"
+       },
+       "program": "nel-unix/nelcat/nelcat",
+       "request": "launch",
+       "adapter": "CodeLLDB"
+     }
+   ]
